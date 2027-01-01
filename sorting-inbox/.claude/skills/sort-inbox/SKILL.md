@@ -5,6 +5,8 @@ description: Use when the user wants customer emails or tickets sorted to teams,
 
 # Sort an inbox
 
+**Work folder.** Use the folder that holds `sort.mjs`: the current one, or `sorting-inbox` below it. If there is none, copy the whole kit there first, hidden files too: it is `kit` inside this skill's folder or, without one, three folders above this skill's folder. Work in the copy, never in the installed files.
+
 **Test with the samples first.** The rules only count if the AI's answers are honest, so never open `data.js` before answering: it holds the right answers.
 
 1. `node sort.mjs ask`, then read `ask.txt`.

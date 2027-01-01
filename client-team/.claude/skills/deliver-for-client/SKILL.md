@@ -5,6 +5,8 @@ description: "Use when a client said yes and work must be planned, built, tested
 
 # Deliver for a client
 
+**Work folder.** Use the folder that holds `harness/run.mjs`: the current one, or `client-team` below it. If there is none, copy the whole kit there first, hidden files too: it is `kit` inside this skill's folder or, without one, three folders above this skill's folder. Work in the copy, never in the installed files. Read its `CLAUDE.md` once, and follow it. After copying, tell the user to open that folder in Claude Code next time, so its own permissions apply.
+
 Work like an engineer who sits beside the client. The goal is a result they can measure, not a big build. Agents and rules: `harness/departments/delivery/GUIDE.md`.
 
 1. Copy `data/clients/TEMPLATE.md` to `data/clients/<id>.md` and fill it in with them. Missing answers stay empty and become your questions.

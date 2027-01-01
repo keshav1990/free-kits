@@ -1,0 +1,76 @@
+{
+  "name": "agentic-growth",
+  "description": "Free kits for small businesses",
+  "owner": {
+    "name": "Agentic Growth by Neo Web Solution"
+  },
+  "plugins": [
+    {
+      "name": "client-team",
+      "source": "./client-team",
+      "description": "22 AI helpers that find companies, prove the contact, write emails and prepare calls. Code checks the work, you decide.",
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "agents": [
+        "./.claude/agents/one-job.md",
+        "./.claude/agents/web-job.md"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "social-starter",
+      "source": "./social-starter",
+      "description": "One finished post a week for 12 weeks, and an easy way back if you stop.",
+      "skills": [
+        "./"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "reel-maker",
+      "source": "./reel-maker",
+      "description": "Turns a short script into a finished cartoon video with music and captions, on your own computer.",
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "phone-receptionist",
+      "source": "./phone-receptionist",
+      "description": "Writes the instructions for an AI phone agent and tests it with 12 calls.",
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "sorting-inbox",
+      "source": "./sorting-inbox",
+      "description": "Sorts customer emails to the right team. A person approves each reply.",
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "email-sorter",
+      "source": "./email-sorter",
+      "description": "Sets up a program that sorts your real mailbox and writes reply drafts. Mac and Linux.",
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "what-works",
+      "source": "./what-works",
+      "description": "Finds the posts that beat an account's usual views, and turns them into ideas of your own.",
+      "skills": [
+        "./.claude/skills/"
+      ],
+      "license": "MIT"
+    }
+  ]
+}
