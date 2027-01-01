@@ -1,5 +1,9 @@
 # Free kits
 
+<img src="pictures/1.jpg" width="360" alt="We built a sales team of 22 AI agents. Take it, it's free.">
+
+Meet the 22 agents in [the client team](client-team#the-22-agents), or swipe through [the pictures](pictures).
+
 Seven free tools for small businesses. Take what you need, change it, and use it for your own work or for clients.
 
 New here? Start with the social starter. It needs no code.
