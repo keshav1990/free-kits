@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="refresh" content="300">
+<title>Sorted emails</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#d9dde3, #363c45); --soft: light-dark(#5a6472, #a3adba);
+  --card: light-dark(#fff, #1d2126); --blue: light-dark(#1f5fbf, #86b4f5) }
+body { margin: 0; background: light-dark(#f4f6f8, #14171a); color: light-dark(#1b2026, #e8ebee);
+  font: 16px/1.5 -apple-system, "Segoe UI", sans-serif }
+main { max-width: 760px; margin: auto; padding: 32px 16px }
+h1 { font-size: 26px; margin: 0 }
+h2 { font-size: 17px; margin: 2px 0; overflow-wrap: anywhere }
+p { margin: 4px 0 } .soft { color: var(--soft); overflow-wrap: anywhere } .group { color: var(--blue); font-weight: 600 }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 12px 0 }
+summary { cursor: pointer; color: var(--blue); margin-top: 8px }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 ui-monospace, monospace; max-height: 300px; overflow: auto }
+.note { border-left: 3px solid var(--blue); padding-left: 12px; margin: 16px 0 }
+</style>
+</head>
+<body>
+<main>
+<h1>Sorted emails</h1>
+<p class="soft">{{ address }}. Last checked {{ checked }}.</p>
+<p>{% for group, count in counts %}{{ count }} {{ group }}{{ ", " if not loop.last }}{% endfor %}</p>
+{% if not real %}<p class="note">This is a trial. Nothing in your mailbox was changed.</p>{% endif %}
+{% for row in rows | reverse %}
+<article>
+<p class="group">{{ row.group }}</p>
+<h2>{{ row.subject or "(no subject)" }}</h2>
+<p class="soft">{{ row.sender }}, {{ row.date[:10] }}</p>
+<p>{{ row.summary }}</p>
+<p class="soft">{{ row.done | join("; ") }}</p>
+<details><summary>What Claude was shown</summary>
+{% if row.shown %}<pre>{{ row.shown }}</pre>{% else %}<p>Nothing. This email stayed on your computer.</p>{% endif %}
+</details>
+</article>
+{% else %}
+<p>No emails sorted yet.</p>
+{% endfor %}
+</main>
+</body>
+</html>

@@ -2,9 +2,10 @@
 import hashlib
 import io
 import zipfile
-from urllib.request import urlopen
 
-from .settings import HOME, TLS
+import requests
+
+from .settings import HOME
 
 NAME = "en_core_web_sm-3.8.0"
 URL = f"https://github.com/explosion/spacy-models/releases/download/{NAME}/{NAME}-py3-none-any.whl"
@@ -16,8 +17,9 @@ def download_model():
     if MODEL.exists():
         return
     print("Getting the privacy filter ready (13 MB, only the first time).")
-    with urlopen(URL, timeout=120, context=TLS) as answer:
-        data = answer.read()
+    answer = requests.get(URL, timeout=120)
+    answer.raise_for_status()
+    data = answer.content
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise SystemExit("The download was damaged. Please run setup again.")
     zipfile.ZipFile(io.BytesIO(data)).extractall(HOME / "model")

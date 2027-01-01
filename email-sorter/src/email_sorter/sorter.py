@@ -1,6 +1,4 @@
 """Reads new emails, asks Claude, moves them and saves drafts."""
-import fcntl
-import imaplib
 import json
 import os
 import re
@@ -8,14 +6,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 from typing import Literal
-from urllib.error import HTTPError
 
+from filelock import FileLock, Timeout
+from imap_tools import ImapToolsError
 from pydantic import BaseModel, ConfigDict
+from requests import HTTPError
 
-from .mailboxes import DAYS, WrongLogin, connect
+from .mailboxes import WrongLogin, connect
 from .page import Row, write_page
 from .privacy import SafeEmail, first_name, is_private, is_readable, safe_email
 from .settings import HOME, Settings, read_rules
@@ -155,10 +155,10 @@ def ask_and_act(box, mail, text, safe, row, real):
 
 
 def sort(real):
-    lock = open(HOME / ".lock", "w")
+    lock = FileLock(HOME / ".lock")
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        lock.acquire(blocking=False)
+    except Timeout:
         sys.exit("It is already sorting.")
 
     # A timer starts with a short PATH, so add the usual places for Claude Code.
@@ -173,10 +173,9 @@ def sort(real):
     except WrongLogin as error:
         sys.exit(f"{error}\nTo enter a new login: email-sorter new")
     seen = json.loads(SEEN.read_text()) if SEEN.exists() else {}
-    since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     new = [
         m for m in box.list(box.inbox)
-        if m.date >= since and m.address.lower() != box.address.lower() and seen.get(m.message_id, 0) < MAX_TRIES
+        if m.address.lower() != box.address.lower() and seen.get(m.message_id, 0) < MAX_TRIES
     ]
     print(f"{datetime.now():%Y-%m-%d %H:%M} {len(new)} new" + ("" if real else ", only looking"))
 
@@ -187,9 +186,7 @@ def sort(real):
             continue
         try:
             row = sort_one(box, mail, real)
-        except imaplib.IMAP4.abort:
-            raise
-        except (HTTPError, KeyError, ValueError, imaplib.IMAP4.error, subprocess.TimeoutExpired) as error:
+        except (HTTPError, ImapToolsError, KeyError, ValueError, subprocess.TimeoutExpired) as error:
             seen[mail.message_id] = seen.get(mail.message_id, 0) + 1
             print(f"Not finished, try {seen[mail.message_id]} of {MAX_TRIES}: {mail.subject} ({error})")
         else:

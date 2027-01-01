@@ -12,6 +12,7 @@ from pydantic import AfterValidator, BaseModel
 from .model import MODEL
 from .settings import PACKAGE, read_rules
 
+RULES = read_rules()
 # Only everyday English words pass. The list holds names with a capital ("Mark"), so those are hidden.
 WORDS = set((PACKAGE / "words.txt").read_text(encoding="utf-8").splitlines()[1:])
 WORDS -= {"john", "jack", "jimmy", "johnny", "harry", "bob", "bobby", "peter", "nick", "sally", "jenny", "tom", "billy", "kelly"}
@@ -22,7 +23,7 @@ KEEP = set(
     "monday tuesday wednesday thursday friday saturday sunday re fwd vs pm am ok faq pdf website websites online automations "
     "workflows receptionists plumber plumbers realtor realtors dental signup onboarding backend frontend freelancer freelancers "
     "24/7 1st 2nd 3rd".split()
-) | set(read_rules()["always_show"])
+) | set(RULES["always_show"])
 FREE_MAIL = {"gmail", "outlook", "hotmail", "yahoo", "icloud", "live", "proton", "protonmail", "aol"}
 NAMES = r"(?:[^\W\d_a-z][\w'-]*[ \t]?){1,3}"
 MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|apr(?:il)?|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
@@ -61,11 +62,12 @@ INTRODUCES = re.compile(
 
 # Emails about money or sign-ins stay on this computer.
 PRIVATE = re.compile(
-    r"\b(?:your (?:order|invoice|receipt|payment|statement|refund|payout|bill|subscription)|order (?:confirmation|number|#)"
+    r"\b(?:your (?:invoice|receipt|payment|statement|refund|payout|bill|subscription)"
     r"|invoice (?:number|no\b|#|from|is|for|[a-z]*\d)|receipt (?:for|from|number|#)|payment (?:received|failed|due|declined|confirmation|reminder)"
     r"|amount due|balance due|total (?:paid|due)|past due|card ending|account number|e-?transfer|direct deposit|bank transfer|wire transfer"
     r"|verification code|security (?:code|alert)|one-time (?:code|password)|passcode|password is|my password|reset your password|password reset|new sign-?in"
     r"|sign-in attempt|social insurance|passport number)", re.I)
+ORDER = re.compile(r"\byour order\b|\border (?:confirmation|number|#)", re.I)
 CARD = re.compile(r"\b\d(?:[ -]?\d){12,18}\b")
 
 
@@ -146,7 +148,8 @@ def safe_email(name, address, subject, text):
 
 
 def is_private(subject, text):
-    return bool(PRIVATE.search(f"{subject}\n{text}") or CARD.search(text))
+    about_order = ORDER.search(f"{subject}\n{text}") and not RULES["read_orders"]
+    return bool(about_order or PRIVATE.search(f"{subject}\n{text}") or CARD.search(text))
 
 
 def is_readable(text):

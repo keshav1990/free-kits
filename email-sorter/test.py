@@ -18,17 +18,39 @@ from urllib.parse import unquote
 ENV = """MAILBOX={kind}
 HOSTINGER_TOKEN=t
 MICROSOFT_APP_ID=app
-MICROSOFT_KEY=first
 COMPANY_NAME="Sample Desk, Toronto"
 SIGN_OFF="Alex\\nSample Desk"
 """
 START = """
-import sys
+import json, sys
+from functools import partial
+from types import SimpleNamespace
 from email_sorter import cli, mailboxes
-mailboxes.Hostinger.url = mailboxes.Outlook.url = mailboxes.SIGN_IN = "{url}"
+
+class FakeSignIn:
+    def get(self, url, **kwargs):
+        base = "https://login.microsoftonline.com/common/"
+        names = ["authorization_endpoint", "token_endpoint", "device_authorization_endpoint", "issuer"]
+        return self.reply(dict(dict.fromkeys(names, base), metadata=[]))
+
+    def post(self, url, data, **kwargs):
+        if data.get("refresh_token") == "expired":
+            return self.reply(dict(error="invalid_grant", error_description="Sign in again"), 400)
+        if "grant_type" not in data:
+            return self.reply(dict(user_code="C", device_code="d", message="Type C", interval=0, expires_in=60))
+        return self.reply(dict(access_token="a", refresh_token="next", expires_in=1, client_info="eyJ1aWQiOiJ1IiwidXRpZCI6InQifQ"))
+
+    def reply(self, data, status=200):
+        return SimpleNamespace(status_code=status, text=json.dumps(data), headers={{}}, raise_for_status=lambda: None)
+
+mailboxes.Hostinger.url = mailboxes.Outlook.url = "{url}"
+mailboxes.msal.PublicClientApplication = partial(mailboxes.msal.PublicClientApplication, http_client=FakeSignIn())
 mailboxes.Hostinger.pause = 0
 sys.argv = ["email-sorter", "{job}"]
-cli.main()
+if "{job}" == "sign in":
+    mailboxes.sign_in_to_microsoft("app")
+else:
+    cli.app()
 """
 NOW = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 FAKE_CLAUDE = """#!{python}
@@ -45,6 +67,7 @@ for word, change in {{
     "echo": dict(group="lead", reply="Call [NUMBER]."),
     "cost": dict(group="lead", reply="It costs $500."),
     "project work": dict(group="partner", reply="Thank you."),
+    "never arrived": dict(group="missing", reply="Hi [SENDER], we are checking."),
     "sue": dict(group="client", reply="Sorry."),
     "password": dict(trick=True),
 }}.items():
@@ -138,8 +161,6 @@ class FakeOutlook(FakeMail):
     def do_POST(self):
         raw = self.rfile.read(int(self.headers["Content-Length"]))
         path = unquote(self.path)
-        if path == "/token":
-            return self.reply(dict(access_token="a", refresh_token="next"))
         body, data = json.loads(raw), {}
         if path == "/me/messages":
             to = body["toRecipients"][0]["emailAddress"]["address"]
@@ -163,7 +184,7 @@ class HostingerTest(unittest.TestCase):
         self.home = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.home)
         self.dir = self.home / "email-sorter"
-        self.python("from email_sorter.settings import prepare_home; prepare_home()")
+        self.python("from email_sorter.settings import choose_rules, prepare_home; prepare_home(); choose_rules('general')")
         (self.dir / "model").symlink_to(MODEL / "email-sorter/model")
         (self.dir / "bin").mkdir()
         (self.dir / "bin/claude").write_text(FAKE_CLAUDE.format(python=sys.executable, log=self.dir / "asked"))
@@ -233,6 +254,15 @@ class HostingerTest(unittest.TestCase):
         self.assertFalse((self.dir / "asked").exists())
         self.assertEqual(self.server.moved, {})
 
+    def test_sorts_tickets(self):
+        order = email(1, "maya@x", "My order number is 48213977 and it never arrived", name="Maya Chen")
+        self.server.inbox.append(order)
+        self.assertIn("Claude was not asked", self.sorter("look"))
+        self.python("from email_sorter.settings import choose_rules; choose_rules('tickets')")
+        self.sorter("run")
+        self.assertEqual(self.server.moved, {1: "INBOX.Not received"})
+        self.assertIn("order number is [NUMBER] and it never arrived", (self.dir / "asked").read_text())
+
     def test_reply_with_a_hidden_detail_is_held(self):
         self.server.inbox.append(email(1, "a@x", "please echo this back to me"))
         self.assertIn("no draft: it mentions a hidden detail", self.sorter("run"))
@@ -263,9 +293,19 @@ class HostingerTest(unittest.TestCase):
 class OutlookTest(HostingerTest):
     kind, fake = "outlook", FakeOutlook
 
+    def setUp(self):
+        super().setUp()
+        self.assertIn("Type C", self.sorter("sign in"))
+        self.keys = self.dir / "microsoft.json"
+
     def test_keeps_the_new_key(self):
+        self.keys.write_text(self.keys.read_text().replace("next", "old"))
         self.sorter("run")
-        self.assertIn("MICROSOFT_KEY='next'", (self.dir / ".env").read_text())
+        self.assertIn("next", self.keys.read_text())
+
+    def test_asks_for_a_new_sign_in(self):
+        self.keys.write_text(self.keys.read_text().replace("next", "expired"))
+        self.assertIn("sign in again", self.sorter("run"))
 
 
 if __name__ == "__main__":

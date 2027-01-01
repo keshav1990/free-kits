@@ -1,0 +1,44 @@
+# The groups. Change the words here when emails land in the wrong place.
+#
+# means:  which emails belong here
+# folder: where the email is moved; without one it stays in the inbox
+# reply:  how to answer; without one no draft is written
+
+# Words the privacy filter should never hide, in small letters, such as your own product names.
+always_show = ["ltl", "ftl", "pallet", "pallets", "skid", "skids", "truckload", "drayage", "reefer", "flatbed", "bol", "pod", "eta", "cargo", "freight", "consignee", "shipper", "customs", "forklift", "liftgate", "hazmat"]
+
+# Emails about an order may be shown to Claude, with the numbers and amounts hidden.
+# Set this to false to keep them on your computer, unsorted. Invoices, receipts and cards always stay there.
+read_orders = true
+
+[groups.quote]
+name = "Quote request"
+means = "a shipper wants a price, a truck or a pickup for a load"
+reply = "Thank them and offer the first step. Ask for whichever is missing: pickup and delivery city, weight, pallets, and when it must arrive."
+
+[groups.tracking]
+name = "Where is my load"
+means = "someone asks where a load is, when it arrives, or for a proof of delivery"
+folder = "Tracking"
+reply = "Say we have the message and are checking the load. Ask for the load number if there is none. Give no arrival time."
+
+[groups.claim]
+name = "Damage and claims"
+means = "a load arrived damaged, short, at the wrong place, or was refused"
+folder = "Damage and claims"
+reply = "Say we have the message and are looking at it. Ask for photos and the delivery paper. Take no blame."
+
+[groups.carrier]
+name = "Carriers"
+means = "a carrier, owner-operator or dispatcher offers trucks or asks for loads"
+folder = "Carriers"
+reply = "Thank them. Ask which routes and trailer types they run. Do not offer a load."
+
+[groups.account]
+name = "Account"
+means = "an account, bill, payment, security or verification notice that we may have to act on"
+
+[groups.ads]
+name = "Ads and news"
+means = "newsletters, product tips, surveys, and anyone who wants to sell us something: leads, contact lists, SEO, websites, domains, guest posts, software, accounting. Also when it is written as a question, a compliment, a follow-up or an offer of buyers"
+folder = "Ads and news"

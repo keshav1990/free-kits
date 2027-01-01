@@ -1,0 +1,44 @@
+# The groups. Change the words here when emails land in the wrong place.
+#
+# means:  which emails belong here
+# folder: where the email is moved; without one it stays in the inbox
+# reply:  how to answer; without one no draft is written
+
+# Words the privacy filter should never hide, in small letters, such as your own product names.
+always_show = ["sku"]
+
+# Emails about an order may be shown to Claude, with the numbers and amounts hidden.
+# Set this to false to keep them on your computer, unsorted. Invoices, receipts and cards always stay there.
+read_orders = true
+
+[groups.delayed]
+name = "Delayed order"
+means = "a customer says an order is late or asks when it arrives"
+folder = "Delayed"
+reply = "Say we have the message and are checking the order. Ask for the order number if there is none. Give no arrival date."
+
+[groups.damaged]
+name = "Damaged order"
+means = "an order arrived broken, wrong or incomplete"
+folder = "Damaged"
+reply = "Say we are sorry to hear it. Ask for a photo of the item and the box. Offer nothing yet."
+
+[groups.missing]
+name = "Not received"
+means = "an order is marked as delivered, but the customer does not have it"
+folder = "Not received"
+reply = "Say we are sorry to hear it and are checking with the courier. Ask if a neighbour or the front desk may have it."
+
+[groups.question]
+name = "Question"
+means = "any other question from a customer or a buyer"
+reply = "Answer only from the facts. If they do not cover it, say a person will reply."
+
+[groups.account]
+name = "Account"
+means = "an account, bill, payment, security or verification notice that we may have to act on"
+
+[groups.ads]
+name = "Ads and news"
+means = "newsletters, product tips, surveys, and anyone who wants to sell us something: leads, contact lists, SEO, websites, domains, guest posts, software, accounting. Also when it is written as a question, a compliment, a follow-up or an offer of buyers"
+folder = "Ads and news"

@@ -1,8 +1,8 @@
 """Asks for whatever is still empty in .env."""
-from getpass import getpass
+import typer
 
-from .mailboxes import WrongLogin, connect, sign_in_to_microsoft
-from .settings import Settings, save
+from .mailboxes import KEYS, WrongLogin, connect, sign_in_to_microsoft
+from .settings import RULES, Settings, choose_rules, save
 
 STEPS = {
     "gmail": """1. Turn on 2-Step Verification: https://myaccount.google.com/signinoptions/two-step-verification
@@ -19,7 +19,14 @@ STEPS = {
     "icloud": "At https://account.apple.com, under Sign-In and Security, create an app-specific password and copy it.",
     "other": "Ask your email company for the IMAP server name, and whether you need an app password.",
 }
-MAILBOXES = ["gmail", "outlook", "hostinger", "yahoo", "icloud", "other"]
+MAILBOXES = {
+    "gmail": "Gmail or Google Workspace", "outlook": "Outlook.com or Microsoft 365", "hostinger": "Hostinger",
+    "yahoo": "Yahoo", "icloud": "iCloud", "other": "Another mailbox",
+}
+BUSINESSES = {
+    "general": "Services, agency or other", "freight": "Freight or trucking", "car-shop": "Car shop",
+    "tickets": "Online shop or support tickets",
+}
 LOGINS = {
     "outlook": {"microsoft_app_id": "Application (client) ID"},
     "hostinger": {"hostinger_token": "Mailbox token"},
@@ -41,38 +48,38 @@ COMPANY = {
 
 def fill(questions):
     for name, question in questions.items():
-        answer = getattr(Settings(), name)
-        while not answer:
-            answer = (getpass(f"{question} (it stays hidden): ") if name in HIDDEN else input(f"{question}\n> ")).strip()
-        save(name, answer)
+        if not getattr(Settings(), name):
+            hide = name in HIDDEN
+            save(name, typer.prompt(f"{question} (it stays hidden)" if hide else question, hide_input=hide).strip())
+
+
+def choose(question, choices):
+    """Shows a numbered list and returns the key of the chosen line."""
+    print(f"\n{question}")
+    for number, label in enumerate(choices.values(), 1):
+        print(f"  {number}  {label}")
+    number = 0
+    while number not in range(1, len(choices) + 1):
+        number = typer.prompt(f"Type a number from 1 to {len(choices)}", type=int)
+    return list(choices)[number - 1]
 
 
 def fill_login():
     if not Settings().mailbox:
-        print("""
-Which mailbox should it sort?
-  1  Gmail or Google Workspace
-  2  Outlook.com or Microsoft 365
-  3  Hostinger
-  4  Yahoo
-  5  iCloud
-  6  Another mailbox""")
-        choice = ""
-        while choice not in list("123456"):
-            choice = input("Type a number from 1 to 6\n> ").strip() or "?"
-        save("mailbox", MAILBOXES[int(choice) - 1])
+        save("mailbox", choose("Which mailbox should it sort?", MAILBOXES))
     settings = Settings()
     questions = LOGINS.get(settings.mailbox, LOGIN)
     if not all(getattr(settings, name) for name in questions):
         print(f"\n{STEPS[settings.mailbox]}\n")
     fill(questions)
-    if settings.mailbox == "outlook" and not settings.microsoft_key:
-        save("microsoft_key", sign_in_to_microsoft(Settings().microsoft_app_id))
+    if settings.mailbox == "outlook" and not KEYS.exists():
+        sign_in_to_microsoft(Settings().microsoft_app_id)
 
 
 def forget_login():
-    for name in ("mailbox", "email_address", "app_password", "imap_server", "hostinger_token", "microsoft_app_id", "microsoft_key"):
+    for name in ("mailbox", "email_address", "app_password", "imap_server", "hostinger_token", "microsoft_app_id"):
         save(name, "")
+    KEYS.unlink(missing_ok=True)
 
 
 def fill_everything(new):
@@ -86,4 +93,6 @@ def fill_everything(new):
         except WrongLogin as error:
             forget_login()
             print(f"\n{error}\nPlease try again.")
+    if not RULES.exists():
+        choose_rules(choose("What kind of business is it? You can change the groups later.", BUSINESSES))
     fill(COMPANY)

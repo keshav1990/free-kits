@@ -7,6 +7,10 @@
 # Words the privacy filter should never hide, in small letters, such as your own product names.
 always_show = []
 
+# Emails about an order may be shown to Claude, with the numbers and amounts hidden.
+# Set this to false to keep them on your computer, unsorted. Invoices, receipts and cards always stay there.
+read_orders = false
+
 [groups.lead]
 name = "New client"
 means = "someone wants our service for their own business: asks what we do, what it costs, for a demo or a call"

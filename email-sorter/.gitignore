@@ -5,5 +5,5 @@
 __pycache__/
 seen.json
 history.jsonl
-page.html
+/page.html
 log.txt

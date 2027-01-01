@@ -1,20 +1,16 @@
 """The folder ~/email-sorter: the settings in .env and the groups in rules.toml."""
 import shutil
-import ssl
 import tomllib
 from pathlib import Path
 from typing import Literal
 
-import certifi
 from dotenv import set_key
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 HOME = Path.home() / "email-sorter"
 ENV = HOME / ".env"
+RULES = HOME / "rules.toml"
 PACKAGE = Path(__file__).parent
-
-TLS = ssl.create_default_context()
-TLS.load_verify_locations(certifi.where())  # some Macs have no certificates for Python
 
 
 class Settings(BaseSettings):
@@ -26,7 +22,6 @@ class Settings(BaseSettings):
     imap_server: str = ""
     hostinger_token: str = ""
     microsoft_app_id: str = ""
-    microsoft_key: str = ""
 
     company_name: str = ""
     company_does: str = ""
@@ -40,14 +35,17 @@ class Settings(BaseSettings):
 
 def prepare_home():
     HOME.mkdir(exist_ok=True)
-    for source, target in (("env.example", ENV), ("rules.toml", HOME / "rules.toml")):
-        if not target.exists():
-            shutil.copyfile(PACKAGE / source, target)
+    if not ENV.exists():
+        shutil.copyfile(PACKAGE / "env.example", ENV)
     ENV.chmod(0o600)
 
 
+def choose_rules(business):
+    shutil.copyfile(PACKAGE / "rules" / f"{business}.toml", RULES)
+
+
 def read_rules():
-    return tomllib.loads((HOME / "rules.toml").read_text(encoding="utf-8"))
+    return tomllib.loads(RULES.read_text(encoding="utf-8"))
 
 
 def save(name, value):

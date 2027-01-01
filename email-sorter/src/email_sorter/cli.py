@@ -1,63 +1,89 @@
-"""Sorts new emails and saves replies as drafts. It never sends.
-
-email-sorter setup   asks the questions, then shows what it would do
-email-sorter new     asks for the mailbox again
-email-sorter look    shows what it would do and changes nothing
-email-sorter on      sorts by itself every 5 minutes
-email-sorter off     stops it
-email-sorter page    opens the page with the results
-"""
+"""The commands."""
 import os
 import shutil
-import subprocess
 import sys
 
+import typer
+
 from . import timer
-from .settings import HOME, prepare_home
+from .settings import ENV, HOME, prepare_home
+
+app = typer.Typer(
+    help="Sorts new emails and saves replies as drafts. It never sends.",
+    no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False,
+)
 
 
-def open_page():
-    page = HOME / "page.html"
-    if sys.platform == "darwin":
-        subprocess.run(["open", str(page)])
-    print(f"The results: {page}")
-
-
-def look():
+def start_sorting(real):
+    if not ENV.exists():
+        sys.exit("Please run this first: email-sorter setup")
     from .sorter import sort
 
-    sort(real=False)
-    open_page()
+    sort(real)
+
+
+def ask(new):
+    from .ask import fill_everything
+    from .model import download_model
+
+    prepare_home()
+    download_model()
+    fill_everything(new)
+    look()
+
+
+@app.callback()
+def keep_files_private():
+    os.umask(0o077)
+
+
+@app.command()
+def setup():
+    """Asks the questions, then shows what it would do."""
+    ask(new=False)
+
+
+@app.command()
+def new():
+    """Asks for the mailbox again."""
+    ask(new=True)
+
+
+@app.command()
+def look():
+    """Shows what it would do and changes nothing."""
+    start_sorting(real=False)
+    page()
     name = "email-sorter" if shutil.which("email-sorter") else "~/.local/bin/email-sorter"
     print(f"\nNothing was changed. If this looks right, switch it on:  {name} on")
 
 
-def main():
-    job = sys.argv[1] if len(sys.argv) == 2 else ""
-    os.umask(0o077)
-    if job in ("setup", "new"):
-        from .ask import fill_everything
-        from .model import download_model
+@app.command(hidden=True)
+def run():
+    """Sorts once. The timer uses this."""
+    start_sorting(real=True)
 
-        prepare_home()
-        download_model()
-        fill_everything(new=job == "new")
-        look()
-    elif job in ("look", "run", "on") and not (HOME / ".env").exists():
+
+@app.command()
+def on():
+    """Sorts by itself every 5 minutes."""
+    if not ENV.exists():
         sys.exit("Please run this first: email-sorter setup")
-    elif job == "look":
-        look()
-    elif job == "run":
-        from .sorter import sort
+    timer.on()
+    print(f"On. It checks every 5 minutes. Log: {timer.LOG}")
 
-        sort(real=True)
-    elif job == "on":
-        timer.on()
-        print(f"On. It checks every 5 minutes. Log: {timer.LOG}")
-    elif job == "off":
-        timer.off()
-        print("Off.")
-    elif job == "page":
-        open_page()
-    else:
-        sys.exit(__doc__)
+
+@app.command()
+def off():
+    """Stops it."""
+    timer.off()
+    print("Off.")
+
+
+@app.command()
+def page():
+    """Opens the page with the results."""
+    path = HOME / "page.html"
+    if sys.platform == "darwin":
+        typer.launch(str(path))
+    print(f"The results: {path}")
