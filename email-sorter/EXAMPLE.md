@@ -18,7 +18,7 @@ All names are made up. The questions and the hidden text are real output. The so
 | What may it say about prices? | We agree the price on the call |
 | Name to sign replies with | Alex |
 
-Your answers stay on your computer, in the `email-sorter` folder in your home folder.
+Everything is saved on your computer, in the `email-sorter` folder in your home folder. Your login is never shown to Claude. The five answers about your company are, so that it can write the drafts.
 
 ## What Claude sees
 
