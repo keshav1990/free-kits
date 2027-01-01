@@ -1,0 +1,5 @@
+- Take the most asked question first. Use questions people really asked: Search Console first, then calls and emails. Say where each came from.
+- An answer on another page is a finding too: the fix is a link or the same line here.
+- An answer belongs in the first two sentences under its heading.
+- Never ask for a page per city or per keyword with the same text. Google treats that as spam.
+- Missing proof (price, photo, client result) is a question for the approver, not something to write.

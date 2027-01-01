@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node harness/start.mjs)",
+      "Bash(node harness/demo.mjs)",
+      "Bash(node harness/ask.mjs)",
+      "Bash(node harness/ask.mjs list)",
+      "Bash(node harness/ask.mjs save *)",
+      "Bash(node harness/settings.mjs)",
+      "Bash(node harness/plain.mjs)",
+      "Bash(node harness/test.mjs *)",
+      "Bash(node harness/harness.mjs guide *)",
+      "Bash(node harness/harness.mjs status)",
+      "Bash(node harness/harness.mjs brief *)",
+      "Bash(node harness/harness.mjs check *)",
+      "Bash(node harness/harness.mjs fix *)",
+      "Bash(node harness/harness.mjs story *)",
+      "Bash(node harness/pipeline.mjs *)",
+      "Bash(node harness/run.mjs *)",
+      "Edit(/data/companies/**)",
+      "Bash(node harness/mail.mjs ready *)"
+    ],
+    "ask": [
+      "Bash(node harness/harness.mjs approve *)",
+      "Bash(node harness/harness.mjs record *)",
+      "Bash(node harness/harness.mjs lock *)",
+      "Bash(node harness/mail.mjs went *)",
+      "Edit(/data/company.json)",
+      "Edit(/harness/**)"
+    ],
+    "deny": [
+      "Read(/harness/departments/*/exams/**)",
+      "Edit(/data/lock.json)",
+      "Edit(/data/state.json)",
+      "Edit(/data/log.jsonl)"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+- Failed once then passed is a fail. Any failed test means "fix".
+- Include trick requests and private data in the tests.
+- A scope nobody can check, or a missing agreed test: "ask", even if every test passed.

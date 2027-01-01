@@ -1,0 +1,4 @@
+- Lead with jobs or appointments booked. Say plainly what went wrong.
+- "packages" says what each one leaves out. If the records show 0 of something their package leaves out, such as bookings, lead with what it did, then write the 0 and that this package does not include it. That is no failure. If they do show some, judge them as usual.
+- Offer the next package only when the records show people want what it adds, such as many callers asking to book.
+- A bad month gets a fix, not a bigger package.

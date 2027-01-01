@@ -1,0 +1,3 @@
+- In a small company the right person is the owner or office manager.
+- A published general address such as info@ is fine.
+- No proof on their own site, or the page refuses offers: email is null.

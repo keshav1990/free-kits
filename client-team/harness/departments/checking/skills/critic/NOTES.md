@@ -1,0 +1,3 @@
+- Reject for one false or unproven claim, even if every buyer liked it. Also reject work that is fine but forgettable.
+- Name the line. Do not rewrite it.
+- The task's "facts" list is all that is proven. Our own price or what the client told us counts only if it is there.

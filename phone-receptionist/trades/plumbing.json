@@ -1,0 +1,8 @@
+{
+  "role": "plumbing",
+  "ask": ["what is wrong", "the service address", "whether water is running right now", "since when", "the best time for a visit"],
+  "urgent": ["a burst pipe", "water that will not stop", "sewage coming back up", "no water at all"],
+  "danger": ["a gas smell", "a carbon monoxide alarm", "water near electrical outlets or a panel", "smoke", "fire", "sparks"],
+  "dangerLine": "Please get everyone away from it and call {emergencyNumber} from a safe place.",
+  "never": ["explain how to do a repair", "say what the cause is"]
+}

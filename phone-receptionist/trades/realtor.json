@@ -1,0 +1,8 @@
+{
+  "role": "real estate",
+  "ask": ["whether they are buying, selling or renting", "the address or area they are calling about", "when they hope to move", "whether they already work with an agent", "the best time for a call"],
+  "urgent": ["a caller standing outside a property now", "an offer with a deadline today"],
+  "danger": ["fire", "smoke", "a gas smell", "someone in danger"],
+  "dangerLine": "Please get to a safe place and call {emergencyNumber}.",
+  "never": ["give legal, mortgage or tax advice", "say what a property is worth", "describe the people who live in an area, or say who an area suits"]
+}

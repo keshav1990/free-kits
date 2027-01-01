@@ -1,0 +1,10 @@
+{
+ "leads": [
+  { "id": "a", "company": "Lakeshore Freight Sample", "staff": 420, "person": "Dana Wood", "title": "Operations Director", "profile": "https://linkedin.example/in/dana-wood", "city": "Springfield", "ads": [{ "title": "Dispatch clerk", "url": "https://jobs.example.com/a", "seen": "2027-02-01" }], "why": "Runs the dispatch floor", "checked": "2027-02-01", "connections": 640, "current": true, "invite": "none" },
+  { "id": "b", "company": "Grand Goods Sample", "staff": 950, "person": "Omar Said", "title": "VP Customer Operations", "profile": "https://linkedin.example/in/omar-said", "city": "Shelbyville", "ads": [{ "title": "Order entry associate", "url": "https://jobs.example.com/b", "seen": "2027-02-01" }], "why": "Owns the order desk team", "checked": "2027-02-01", "connections": 1200, "current": true, "invite": "none" }
+ ],
+ "notes": [
+  { "lead": "a", "text": "Hi Dana, I talk with freight teams about mornings when every driver calls at once. What does yours look like?", "facts": ["Works there: profile page"] },
+  { "lead": "b", "text": "Hi Omar, curious how large order desks deal with orders that arrive as photos or PDFs. Is that common at Grand Goods?", "facts": ["Works there: profile page"] }
+ ]
+}

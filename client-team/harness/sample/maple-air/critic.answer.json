@@ -1,0 +1,11 @@
+{
+ "tools": [],
+ "facts": [],
+ "gives": {
+  "verdict": "send",
+  "reasons": [
+   "The closing time is on their own page, and the example text shows what the owner would get"
+  ]
+ },
+ "unsure": []
+}

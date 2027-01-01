@@ -1,0 +1,14 @@
+{
+  "company": "Sample Air",
+  "trade": "hvac",
+  "greeting": "Thanks for calling Sample Air. How can I help?",
+  "hours": "Monday to Friday, 8 AM to 5 PM",
+  "area": "Sampletown and 20 kilometres around it",
+  "services": ["furnace repair", "air conditioning repair", "yearly maintenance"],
+  "notOffered": ["duct cleaning"],
+  "prices": "",
+  "followUp": "a person calls back the same working day",
+  "transferTo": "",
+  "emergencyNumber": "911",
+  "recorded": true
+}

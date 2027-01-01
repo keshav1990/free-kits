@@ -1,0 +1,3 @@
+- Yes means that buyer would answer, click or pass it on today, not that they would buy. Polite but general is a no.
+- Judge as a busy, fair person. A first email needs one true detail about them, something useful or shown, and an easy next step. It need not answer every question.
+- Give the reason in the buyer's words, naming the exact line.

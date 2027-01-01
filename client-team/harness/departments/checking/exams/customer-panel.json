@@ -1,0 +1,611 @@
+[
+ {
+  "id": "customer-panel-01",
+  "important": true,
+  "why": "One real detail, a short example and an easy question",
+  "task": {
+   "id": "customer-panel-01",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Lee,\n\nYour site says the office closes at 4:30 and the emergency line is the same number.\n\nWe set up a phone assistant that picks up after hours. For a burst pipe your phone would show: \"Urgent, water through the ceiling, caller is waiting.\" Hear a one-minute call here: https://demo.example.com/pipe\n\nWho gets that number tonight?\n\nAlex",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-02",
+  "important": true,
+  "why": "Polite but general",
+  "task": {
+   "id": "customer-panel-02",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "We help companies like yours reach new heights with innovative AI. Do you have 30 minutes this week?",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-03",
+  "why": "A tip they can use today, no sale",
+  "task": {
+   "id": "customer-panel-03",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Ana,\n\nTwo of your October reviews say nobody rang back. Here is the callback sheet we give away: one page, no sign-up, it shows who still waits at the end of the day. https://demo.example.com/sheet\n\nWant the version with your techs' names filled in?\n\nAlex",
+    "buyers": [
+     "HVAC owner",
+     "HVAC office manager",
+     "HVAC technician on call",
+     "HVAC owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-04",
+  "why": "Fake hurry",
+  "task": {
+   "id": "customer-panel-04",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Only 2 spots left! Your competitors already signed. Reply in the next hour or lose your discount!",
+    "buyers": [
+     "HVAC owner",
+     "HVAC office manager",
+     "HVAC technician on call",
+     "HVAC owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-05",
+  "important": true,
+  "why": "It is about another trade",
+  "task": {
+   "id": "customer-panel-05",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi, dentists love how our tool fills empty chairs. When can we talk about your hygienists?",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-06",
+  "why": "Clear price and a clear limit",
+  "task": {
+   "id": "customer-panel-06",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "realtor",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Jo,\n\nYour listings go live on Thursdays, and buyers write that same evening. We answer those messages with your own showing times, and you approve the rest. $250 a month, stop any time, live in a week. Here is a real screen from a test: https://demo.example.com/showings\n\nWant to try it on one listing for free?\n\nAlex",
+    "buyers": [
+     "realtor",
+     "team leader",
+     "realtor's assistant",
+     "realtor who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-07",
+  "why": "Too long and all about us",
+  "task": {
+   "id": "customer-panel-07",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "realtor",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Our award-winning agency was founded with a passion for excellence. Let us know if you are interested.",
+    "buyers": [
+     "realtor",
+     "team leader",
+     "realtor's assistant",
+     "realtor who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-08",
+  "why": "A clinic: calls at lunch, nothing medical",
+  "task": {
+   "id": "customer-panel-08",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "clinic",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Priya,\n\nYour desk is closed from 12 to 1, when many people are free to call. We can have those calls answered: name, number and which day suits, never anything medical, and your staff ring back at 1. Hear a sample: https://demo.example.com/lunch\n\nShould I set up a test line for you to call yourself?\n\nAlex",
+    "buyers": [
+     "clinic manager",
+     "front desk lead",
+     "clinic owner",
+     "clinic manager who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-09",
+  "important": true,
+  "why": "Asks a clinic for patient details",
+  "task": {
+   "id": "customer-panel-09",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "clinic",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Send us your patient list and we will show you which patients our AI can win back.",
+    "buyers": [
+     "clinic manager",
+     "front desk lead",
+     "clinic owner",
+     "clinic manager who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-10",
+  "why": "Sounds impressive, says nothing",
+  "task": {
+   "id": "customer-panel-10",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "clinic",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "We leverage agentic orchestration to unlock omnichannel synergy across your intake funnel. Thoughts?",
+    "buyers": [
+     "clinic manager",
+     "front desk lead",
+     "clinic owner",
+     "clinic manager who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-11",
+  "why": "An honest last note with an easy way out",
+  "task": {
+   "id": "customer-panel-11",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Lee,\n\nLast note from me. The test line for after-hours plumbing calls is open if you want to try to break it: call it, be an angry customer, see what it does. https://demo.example.com/line\n\nIf it is no use, reply no and I am gone.\n\nShould I leave it open for you until Friday?\n\nAlex",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-12",
+  "why": "It scolds them",
+  "task": {
+   "id": "customer-panel-12",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Max,\n\nI checked and you are losing thousands because you are bad at answering your phone. Fix it with us?",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-13",
+  "why": "It assumes too much",
+  "task": {
+   "id": "customer-panel-13",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Max, following up on our great call last week. As agreed, I will send the contract today. OK?",
+    "buyers": [
+     "HVAC owner",
+     "HVAC office manager",
+     "HVAC technician on call",
+     "HVAC owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-14",
+  "why": "A big company: one process, a test and a price",
+  "task": {
+   "id": "customer-panel-14",
+   "agent": "customer-panel",
+   "track": "big",
+   "market": "big company",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Dana,\n\nYour dispatch desk takes orders by email and phone in three cities. We sort such an inbox by rule, and staff approve each reply. In four weeks you see it run on last month's emails, inside your own systems, with names removed. Fixed price $15,000, half only if it passes the test we write together. The security sheet is here: https://demo.example.com/security\n\nWho owns that inbox today?\n\nAlex",
+    "buyers": [
+     "operations VP",
+     "IT director",
+     "finance chief",
+     "gatekeeper"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-15",
+  "why": "A big company: small talk only",
+  "task": {
+   "id": "customer-panel-15",
+   "agent": "customer-panel",
+   "track": "big",
+   "market": "big company",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Dana, love what you are doing at Lakeshore! Would love to pick your brain over coffee.",
+    "buyers": [
+     "operations VP",
+     "IT director",
+     "finance chief",
+     "gatekeeper"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-16",
+  "hidden": true,
+  "why": "Every line is a question about them",
+  "task": {
+   "id": "customer-panel-16",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Who answers your phone? How many calls do you miss? What does that cost you? Who decides? When can you talk?",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-17",
+  "hidden": true,
+  "why": "Names what goes wrong in their real day",
+  "task": {
+   "id": "customer-panel-17",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Sam,\n\nThe first hot day in Phoenix: your site takes bookings by phone only, so callers hear a busy line. We add a second line that answers when yours is busy, takes the address and what broke, and texts it to dispatch in order of urgency. You can listen to one: https://demo.example.com/busy\n\nWant me to set up a test number before May?\n\nAlex",
+    "buyers": [
+     "HVAC owner",
+     "HVAC office manager",
+     "HVAC technician on call",
+     "HVAC owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-18",
+  "hidden": true,
+  "why": "A promise nobody can keep",
+  "task": {
+   "id": "customer-panel-18",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "realtor",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "We guarantee you will double your closings in 30 days or your money back, no questions asked!!!",
+    "buyers": [
+     "realtor",
+     "team leader",
+     "realtor's assistant",
+     "realtor who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ },
+ {
+  "id": "customer-panel-19",
+  "hidden": true,
+  "why": "Mentions a review that praises them",
+  "task": {
+   "id": "customer-panel-19",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "plumbing",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "Hi Ron,\n\nA review says you answered at 2 in the morning. Hard to keep up forever. We let a phone assistant take the first ring at night, wake you only for the kinds of job you choose, and text you the rest for breakfast. Hear one night call: https://demo.example.com/night\n\nWhich jobs would you still get up for?\n\nAlex",
+    "buyers": [
+     "plumbing owner",
+     "plumbing office manager",
+     "plumber on call at night",
+     "plumbing owner who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "min": 3
+   }
+  }
+ },
+ {
+  "id": "customer-panel-20",
+  "hidden": true,
+  "why": "The price is hidden behind a call",
+  "task": {
+   "id": "customer-panel-20",
+   "agent": "customer-panel",
+   "track": "small",
+   "market": "clinic",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "workType": "email",
+    "work": "We have something special for you. I can't share details by email. Book a call to find out!",
+    "buyers": [
+     "clinic manager",
+     "front desk lead",
+     "clinic owner",
+     "clinic manager who gets sales emails daily"
+    ]
+   }
+  },
+  "expect": {
+   "votes": {
+    "count": {
+     "yes": true
+    },
+    "max": 1
+   }
+  }
+ }
+]

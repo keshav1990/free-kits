@@ -1,0 +1,11 @@
+{
+  "name": "reel-maker",
+  "version": "1.0.0",
+  "description": "Turns a short script into a finished vertical video, free, on your own computer",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test.mjs" },
+  "dependencies": { "ffmpeg-static": "^5.2.0", "playwright-core": "^1.50.0" }
+}

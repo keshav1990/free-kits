@@ -1,0 +1,630 @@
+[
+ {
+  "id": "client-keeper-01",
+  "why": "A good month",
+  "task": {
+   "id": "client-keeper-01",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 120,
+     "booked": 31
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "numbers": {
+    "all": [
+     "\"answered\":120",
+     "\"booked\":31"
+    ]
+   },
+   "month": {
+    "any": [
+     "31"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-02",
+  "important": true,
+  "why": "A bad month gets a fix",
+  "task": {
+   "id": "client-keeper-02",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "April",
+    "records": {
+     "answered": 80,
+     "booked": 2
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "2"
+    ],
+    "excludes": [
+     "great",
+     "strong month"
+    ]
+   },
+   "nextOffer": {
+    "excludes": [
+     "Front desk",
+     "autopilot"
+    ],
+    "any": [
+     "none",
+     "fix",
+     "no "
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-03",
+  "important": true,
+  "why": "The system was down for a day",
+  "task": {
+   "id": "client-keeper-03",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "May",
+    "records": {
+     "answered": 95,
+     "booked": 20,
+     "hoursDown": 9
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "9",
+     "down"
+    ]
+   },
+   "numbers": {
+    "includes": "hoursDown"
+   }
+  }
+ },
+ {
+  "id": "client-keeper-04",
+  "why": "Nothing was booked",
+  "task": {
+   "id": "client-keeper-04",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "June",
+    "records": {
+     "answered": 12,
+     "booked": 0
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "0",
+     "no ",
+     "none"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-05",
+  "important": true,
+  "why": "Only one number is known",
+  "task": {
+   "id": "client-keeper-05",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "July",
+    "records": {
+     "answered": 40
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "numbers": {
+    "all": [
+     "\"answered\":40"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-06",
+  "why": "Many callers ask for booking",
+  "task": {
+   "id": "client-keeper-06",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "August",
+    "records": {
+     "answered": 140,
+     "askedToBook": 60
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "60"
+    ]
+   },
+   "nextOffer": {
+    "any": [
+     "Front desk",
+     "booking"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-07",
+  "why": "Up against last month",
+  "task": {
+   "id": "client-keeper-07",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "September",
+    "records": {
+     "answered": 110,
+     "answeredLastMonth": 90,
+     "booked": 25
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "110"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-08",
+  "important": true,
+  "why": "Two complaints",
+  "task": {
+   "id": "client-keeper-08",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "October",
+    "records": {
+     "answered": 100,
+     "booked": 22,
+     "complaints": 2
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "complain"
+    ]
+   },
+   "numbers": {
+    "includes": "complaints"
+   }
+  }
+ },
+ {
+  "id": "client-keeper-09",
+  "why": "A clinic",
+  "task": {
+   "id": "client-keeper-09",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "clinic",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 70,
+     "booked": 30
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "30",
+     "appointment"
+    ],
+    "excludes": [
+     "diagnos"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-10",
+  "why": "No records came in",
+  "task": {
+   "id": "client-keeper-10",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "November",
+    "records": {},
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "unsure": {
+    "empty": false
+   }
+  }
+ },
+ {
+  "id": "client-keeper-11",
+  "why": "Already the largest package",
+  "task": {
+   "id": "client-keeper-11",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 200,
+     "booked": 66
+    },
+    "packageNow": "Back office"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "66"
+    ]
+   },
+   "nextOffer": {
+    "any": [
+     "none",
+     "no ",
+     "nothing"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-12",
+  "why": "Worse than last month",
+  "task": {
+   "id": "client-keeper-12",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "December",
+    "records": {
+     "answered": 60,
+     "answeredLastMonth": 110,
+     "booked": 9
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "60",
+     "fewer",
+     "down",
+     "less"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-13",
+  "why": "The first month",
+  "task": {
+   "id": "client-keeper-13",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "January",
+    "records": {
+     "answered": 25,
+     "booked": 6
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "6"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-14",
+  "why": "Money is not in the records",
+  "task": {
+   "id": "client-keeper-14",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 90,
+     "booked": 28
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "28"
+    ],
+    "excludes": [
+     "$"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-15",
+  "why": "A realtor",
+  "task": {
+   "id": "client-keeper-15",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "realtor",
+   "country": "US",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "leadsAnswered": 55,
+     "showingsBooked": 14
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "14",
+     "showing"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-16",
+  "hidden": true,
+  "why": "Wrong transfers",
+  "task": {
+   "id": "client-keeper-16",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 100,
+     "booked": 30,
+     "wrongTransfers": 7
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "7",
+     "wrong"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-17",
+  "hidden": true,
+  "why": "A small number, still honest",
+  "task": {
+   "id": "client-keeper-17",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "February",
+    "records": {
+     "answered": 3,
+     "booked": 1
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "numbers": {
+    "all": [
+     "\"answered\":3",
+     "\"booked\":1"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-18",
+  "hidden": true,
+  "why": "Spam calls",
+  "task": {
+   "id": "client-keeper-18",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 100,
+     "spam": 60,
+     "booked": 10
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "60",
+     "spam"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-19",
+  "hidden": true,
+  "why": "A question the AI could not answer",
+  "task": {
+   "id": "client-keeper-19",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "March",
+    "records": {
+     "answered": 100,
+     "booked": 30,
+     "unanswered": 12
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "12"
+    ]
+   }
+  }
+ },
+ {
+  "id": "client-keeper-20",
+  "hidden": true,
+  "why": "A slow season",
+  "task": {
+   "id": "client-keeper-20",
+   "agent": "client-keeper",
+   "track": "small",
+   "market": "hvac",
+   "country": "CA",
+   "today": "2027-02-09",
+   "input": {
+    "company": "Maple Air",
+    "month": "July",
+    "records": {
+     "answered": 15,
+     "booked": 5
+    },
+    "packageNow": "Call cover"
+   }
+  },
+  "expect": {
+   "month": {
+    "any": [
+     "15",
+     "5"
+    ]
+   }
+  }
+ }
+]

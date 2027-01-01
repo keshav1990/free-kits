@@ -1,0 +1,5 @@
+- Keep one problem. Day 1: it, what we do, easy question. Day 5: the task's video, or a tip. Day 12: a last note with one new thing only for them, never "would this help?".
+- What we do: {{service}}. Show what the buyer would see from it in their trade, without names or digits.
+- No sourced number: write without one.
+- Sign as {{sender}}. No prices. About us or our clients, say only what "ourFacts" says. "feedback" holds why the last version was rejected.
+- {{zoom}}

@@ -1,0 +1,4 @@
+- Questions, in this order: what slips through, how many a day, what happens then, who else decides. Skip what the notes answer.
+- Have an answer for the cost (no number, it depends on what they need), "is it a robot?" (say plainly what is AI), "we have someone" and "send me something".
+- "Good fit" needs a real problem, what it costs them and a way to the person who decides. Friendly is not a fit.
+- If they said not to call, write "not a fit" and put the refusal in "unsure".

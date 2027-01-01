@@ -1,0 +1,19 @@
+{
+ "id": "maple-air-contact",
+ "agent": "contact-checker",
+ "track": "small",
+ "market": "hvac",
+ "country": "CA",
+ "today": "2027-02-02",
+ "job": "maple-air",
+ "input": {
+  "company": "Maple Air",
+  "website": "https://mapleair.example.com",
+  "pages": [
+   {
+    "url": "https://mapleair.example.com/contact",
+    "text": "Maple Air. Sam Reed, owner. office@mapleair.example.com. Repairs, tune-ups and duct cleaning. Office closes at 4:30."
+   }
+  ]
+ }
+}

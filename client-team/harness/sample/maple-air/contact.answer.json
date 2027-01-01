@@ -1,0 +1,17 @@
+{
+ "tools": [
+  "web"
+ ],
+ "facts": [],
+ "gives": {
+  "company": "Maple Air",
+  "website": "https://mapleair.example.com",
+  "person": "Sam Reed",
+  "role": "Owner",
+  "email": "office@mapleair.example.com",
+  "proofUrl": "https://mapleair.example.com/contact",
+  "refusesOffers": false,
+  "checked": "2027-02-02"
+ },
+ "unsure": []
+}

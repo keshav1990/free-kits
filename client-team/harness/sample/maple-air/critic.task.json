@@ -1,0 +1,59 @@
+{
+ "track": "small",
+ "market": "hvac",
+ "country": "CA",
+ "today": "2027-02-02",
+ "job": "maple-air",
+ "id": "maple-air-critic",
+ "agent": "critic",
+ "input": {
+  "workType": "email",
+  "work": [
+   {
+    "day": 1,
+    "subject": "After 4:30 at Maple Air",
+    "body": "Hi Sam,\n\nYour site says the office closes at 4:30. We set up an AI phone assistant that answers when nobody can and texts you, like this: \"No heat, two kids at home, wants a visit tonight.\"\n\nWho gets those calls now?\n\nAlex\n\nThis is a business offer from Sample Desk, 100 Example Street, Springfield. Reply 'no' and I won't email again."
+   },
+   {
+    "day": 5,
+    "subject": "One line for your voicemail",
+    "body": "Hi Sam,\n\nA tip you can use without us: let the voicemail ask for the address and what stopped working. The call back gets much shorter.\n\nDoes yours ask for that today?\n\nAlex\n\nThis is a business offer from Sample Desk, 100 Example Street, Springfield. Reply 'no' and I won't email again."
+   },
+   {
+    "day": 12,
+    "subject": "Duct cleaning and the winter wait",
+    "body": "Hi Sam,\n\nMy last note. People who wait for a repair could hear about your duct cleaning while they wait.\n\nDo callers hear about it now?\n\nAlex\n\nThis is a business offer from Sample Desk, 100 Example Street, Springfield. Reply 'no' and I won't email again."
+   }
+  ],
+  "votes": [
+   {
+    "buyer": "HVAC owner",
+    "yes": true,
+    "why": "The text about no heat is what I need at night"
+   },
+   {
+    "buyer": "HVAC office manager",
+    "yes": true,
+    "why": "I would answer who gets the calls"
+   },
+   {
+    "buyer": "HVAC technician on call",
+    "yes": true,
+    "why": "It would save me calling back blind"
+   },
+   {
+    "buyer": "HVAC owner who gets sales emails daily",
+    "yes": false,
+    "why": "Still a sales email"
+   }
+  ],
+  "facts": [
+   "Research handed to the writer: Their site: the office closes at 4:30",
+   "Research handed to the writer: Their site: they also clean ducts",
+   "Sam Reed is Owner at Maple Air. The address is published there, with no line refusing offers (https://mapleair.example.com/contact)",
+   "We are Sample Desk, at 100 Example Street, Springfield",
+   "We set up an AI phone assistant that answers when nobody can, takes notes, texts the owner and passes urgent callers on (our own service)",
+   "Our first Zoom call is planned for 20 minutes (our own rule Z1)"
+  ]
+ }
+}

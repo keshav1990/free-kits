@@ -1,0 +1,29 @@
+{
+  "openers": {
+    "big": { "args": ["headline", "sticker"], "example": ["We automate / the boring stuff", "gear"] },
+    "rain": { "args": ["headline", "words"], "example": ["One inbox. / Three teams.", "Late,Damaged,Missing"] },
+    "who": { "args": ["headline", "speech", "sad or ok"], "example": ["Copy. Paste. / Repeat.", "Again?", "sad"] },
+    "crowd": { "args": ["headline", "words"], "example": ["Who has / this one?", "Not me,I thought you,Ask Sam"] },
+    "count": { "args": ["headline", "number", "label"], "example": ["Clicks for / one order", "24", "clicks in this example"] },
+    "ring": { "args": ["headline", "caller"], "example": ["Is it / in stock?", "Branch 4"] }
+  },
+  "middle": {
+    "log": { "args": ["title", "lines"], "example": ["What happened", "AI wrote a draft,Maya sent it"] },
+    "chat": { "args": ["them", "us", "them", "us"], "min": 2, "example": ["Can we move to Tuesday?", "Tuesday at 10 or 2?"] },
+    "sort": { "args": ["items", "teams"], "example": ["Late,Damaged,Missing", "Delivery,Claims,Warehouse"] },
+    "copy": { "args": ["from", "to", "fields", "hand or auto"], "example": ["Email", "Order system", "Name,Order,Date", "auto"] },
+    "list": { "args": ["title", "lines", "check, cross or num"], "example": ["Your people do", "Decide,Approve", "check"] },
+    "vs": { "args": ["left title", "left lines", "right title", "right lines"], "example": ["Now", "Retype,Chase", "Better", "Solve,Plan"] },
+    "flow": { "args": ["sticker:step list"], "example": ["file:PDF arrives,person:A person checks,check:Order is created"] },
+    "team": { "args": ["question", "answers", "same"], "min": 2, "example": ["Can I return this?", "Yes within 30 days", "same"] },
+    "phone": { "args": ["caller", "missed or ok", "label"], "example": ["Maria", "missed", "Nobody answered"] },
+    "approve": { "args": ["title", "lines", "button", "after the press"], "example": ["Invoice check", "Order matches,Price is different", "Ask the buyer", "Sent to the buyer"] },
+    "search": { "args": ["question", "answer", "source"], "example": ["Order status", "Out for delivery today", "Your order system"] },
+    "mask": { "args": ["label:value list"], "example": ["Name:Ana Example,Phone:555 0100,Problem:Parcel is late"] },
+    "clock": { "args": ["start minute of the day", "end minute", "label"], "example": ["540", "1020", "Still no reply"] },
+    "say": { "args": ["M, K or R", "speech"], "example": ["M", "I only read the hard ones now."] },
+    "strike": { "args": ["crossed out", "instead"], "example": ["Type it all again", "Check it once"] },
+    "icon": { "args": ["sticker", "label"], "example": ["chart", "Ready before you sit down"] }
+  },
+  "end": { "cta": { "args": ["question"], "example": ["What's the most / boring job?"] } }
+}

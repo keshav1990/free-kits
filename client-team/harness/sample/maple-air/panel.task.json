@@ -1,0 +1,29 @@
+{
+ "track": "small",
+ "market": "hvac",
+ "country": "CA",
+ "today": "2027-02-02",
+ "job": "maple-air",
+ "id": "maple-air-panel",
+ "agent": "customer-panel",
+ "input": {
+  "workType": "email",
+  "work": [
+   {
+    "day": 1,
+    "subject": "After 4:30 at Maple Air",
+    "body": "Hi Sam,\n\nYour site says the office closes at 4:30. We set up an AI phone assistant that answers when nobody can and texts you, like this: \"No heat, two kids at home, wants a visit tonight.\"\n\nWho gets those calls now?\n\nAlex\n\nThis is a business offer from Sample Desk, 100 Example Street, Springfield. Reply 'no' and I won't email again."
+   },
+   {
+    "day": 5,
+    "subject": "One line for your voicemail",
+    "body": "Hi Sam,\n\nA tip you can use without us: let the voicemail ask for the address and what stopped working. The call back gets much shorter.\n\nDoes yours ask for that today?\n\nAlex\n\nThis is a business offer from Sample Desk, 100 Example Street, Springfield. Reply 'no' and I won't email again."
+   },
+   {
+    "day": 12,
+    "subject": "Duct cleaning and the winter wait",
+    "body": "Hi Sam,\n\nMy last note. People who wait for a repair could hear about your duct cleaning while they wait.\n\nDo callers hear about it now?\n\nAlex\n\nThis is a business offer from Sample Desk, 100 Example Street, Springfield. Reply 'no' and I won't email again."
+   }
+  ]
+ }
+}

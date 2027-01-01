@@ -1,0 +1,2 @@
+- Say something true about their work. If little is known, ask about the trade, and never praise what you did not see.
+- The message thanks them, names one common problem and offers the short video.

@@ -1,0 +1,4 @@
+- A page blocked in robots.txt can still be listed, because Google never sees its "noindex". Private folders stay open to Google and carry noindex.
+- A canonical is a hint. A 301 redirect settles it.
+- llms.txt and schema are fine to have, but no study shows they bring AI quotes. Do not rank them high.
+- AI answers change on every try. One answer is not a result.

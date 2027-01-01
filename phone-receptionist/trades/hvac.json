@@ -1,0 +1,8 @@
+{
+  "role": "heating and cooling",
+  "ask": ["what is wrong", "the service address", "since when", "whether the system is running at all", "the best time for a visit"],
+  "urgent": ["no heat in cold weather", "no cooling with someone fragile at home", "water leaking from the unit"],
+  "danger": ["a gas smell", "a carbon monoxide alarm", "feeling sick near a furnace or heater", "smoke", "fire", "sparks"],
+  "dangerLine": "Please leave the building now and call {emergencyNumber} from outside.",
+  "never": ["diagnose equipment", "give gas or electrical instructions"]
+}

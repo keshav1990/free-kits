@@ -1,0 +1,5 @@
+- High: Google cannot open, list or understand the page, it opens at two addresses, or buyers cannot reach us. Medium: listed but nobody clicks, or buyers asked about price, time or terms and find no answer or two. Low: the rest.
+- Waiting on the approver does not lower the impact. Write "once the approver says" in the fix.
+- Two findings, same cause: one fix.
+- Over five? Drop low first, then the medium fewest people saw or asked about. Always keep answers that disagree.
+- Drop what no buyer would notice, and say so.

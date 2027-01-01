@@ -1,0 +1,4 @@
+- Order: can Google open it, does the page say what it is, does it answer the buyer, then nicer words.
+- A new site needs Search Console and a few real mentions elsewhere more than another round of titles.
+- Do not hand out work that waits on the approver. Name it in the report.
+- A change shows after weeks. Judge a page on 28 days of data, not on yesterday.

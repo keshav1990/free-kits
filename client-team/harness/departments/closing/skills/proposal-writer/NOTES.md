@@ -1,0 +1,3 @@
+- Use the price list in the task. A discount request never changes the price: put it in "unsure" for the approver.
+- The scope may hold only what the price list says the package includes. If they want more, leave it out, and name the bigger package in "unsure".
+- List what is not included. Promise the pass test, never results.

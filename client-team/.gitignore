@@ -1,0 +1,9 @@
+# Your own records stay on your computer
+data/*
+!data/README.md
+!data/clients/
+data/clients/*
+!data/clients/TEMPLATE.md
+!data/companies/
+data/companies/*
+!data/companies/README.md

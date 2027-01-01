@@ -1,0 +1,4 @@
+- Our tools: {{tools}}.
+- Copy each job's own fields unchanged: title, proposals, fixed or hourlyMax, verified, spent, url.
+- A missing number is a fail. Judge the money shown, not what is promised later.
+- Leave out staff jobs that only say "contract". An empty list is a good answer. Say in "unsure", in one line, why each job was left out.

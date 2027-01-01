@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "email-sorter"
+version = "0.1.0"
+description = "Sorts your inbox and writes reply drafts with Claude, on your own computer. Personal details are hidden first."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Agentic Growth by Neo Web Solution" }]
+keywords = ["email", "gmail", "outlook", "hostinger", "claude", "privacy", "presidio"]
+classifiers = ["Development Status :: 4 - Beta", "Operating System :: MacOS", "Operating System :: POSIX :: Linux"]
+requires-python = ">=3.11,<3.15"
+dependencies = ["certifi", "presidio-analyzer>=2.2.366,<3", "pydantic-settings>=2,<3"]
+
+[project.urls]
+Homepage = "https://agenticgrowth.ca"
+
+[project.scripts]
+email-sorter = "email_sorter.cli:main"
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = ["src", "test.py", "README.md", "LICENSE"]

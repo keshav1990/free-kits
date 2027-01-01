@@ -1,0 +1,17 @@
+{
+  "format": "story",
+  "n": 1,
+  "sign": "Plumbing",
+  "phone": true,
+  "labels": ["LATER", "NOW"],
+  "caption": "Both phones rang on the same day. One owner said \"later\". One got every call answered.\n\nWhich one is your business right now: LATER or NOW?\n\n#SmallBusiness #Plumbing",
+  "end": ["Same calls.", "One got answered."],
+  "cta": "Which one are you?",
+  "stages": [
+    { "d": 2.3, "t": "SAME CALLS", "L": { "pose": "stand", "ring": 1 }, "R": { "pose": "stand", "ring": 1 } },
+    { "d": 2.7, "t": "DAY 1", "L": { "pose": "lounge", "say": "I'll call later", "notes": 2 }, "R": { "pose": "phone", "say": "Booked for 2 PM", "plants": 1 } },
+    { "d": 2.5, "t": "MONTH 3", "L": { "pose": "lounge", "notes": 7, "pile": 1, "web": 1 }, "R": { "pose": "phone", "queue": 2, "vans": 1, "plants": 1 } },
+    { "d": 2.7, "t": "YEAR 1", "L": { "pose": "shrug", "notes": 12, "pile": 2, "web": 2, "dim": 1, "say": "Where is everyone?" }, "R": { "pose": "cheer", "floors": 2, "queue": 3, "vans": 1, "plants": 2 } },
+    { "d": 3.3, "meet": 1, "say": "How did you do it?", "L": { "pose": "gone", "notes": 12, "pile": 2, "web": 2, "dim": 1 }, "R": { "pose": "gone", "floors": 3, "vans": 2, "plants": 2 } }
+  ]
+}

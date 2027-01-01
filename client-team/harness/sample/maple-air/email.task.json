@@ -1,0 +1,18 @@
+{
+ "id": "maple-air-email",
+ "agent": "email-writer",
+ "track": "small",
+ "market": "hvac",
+ "country": "CA",
+ "today": "2027-02-02",
+ "job": "maple-air",
+ "input": {
+  "company": "Maple Air",
+  "person": "Sam Reed",
+  "proofUrl": "https://mapleair.example.com/contact",
+  "research": [
+   "Their site: the office closes at 4:30",
+   "Their site: they also clean ducts"
+  ]
+ }
+}

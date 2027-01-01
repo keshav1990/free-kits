@@ -1,0 +1,2 @@
+- Answer people who wrote to us first.
+- Day already full: next weekday with room. Three cold emails already sent: call instead.

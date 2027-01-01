@@ -1,0 +1,4 @@
+- Service words first, brand last. A witty line belongs in the heading, not in the title.
+- Google often writes its own description. A rewrite helps the click, not the rank.
+- Two pages with nearly the same title compete with each other: say which one should win.
+- Leave a good title alone. Changing it costs weeks of data.

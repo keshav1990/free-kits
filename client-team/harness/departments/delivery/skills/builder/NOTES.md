@@ -1,0 +1,5 @@
+- Unclear scope: build the smaller reading and say so.
+- Nothing is sent, charged or promised without the owner's yes.
+- Test silence, wrong numbers, angry callers, two requests at once and a service that is down.
+- "privacyContract" is exactly one of: signed, not signed, not needed.
+- A test counts as passed only if you really ran it. Otherwise write "planned".

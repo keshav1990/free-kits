@@ -1,0 +1,42 @@
+{
+ "sample": true,
+ "company": "Sample Desk",
+ "address": "100 Example Street, Springfield",
+ "contact": "hello@sampledesk.example, https://sampledesk.example",
+ "website": "https://sampledesk.example",
+ "sender": "Alex",
+ "approver": "Alex",
+ "service": "an AI phone assistant answers when nobody can, takes notes and texts the owner",
+ "bookingLink": "",
+ "facts": [
+  "We set up an AI phone assistant that answers when nobody can, takes notes, texts the owner and passes urgent callers on (our own service)",
+  "Our first Zoom call is planned for 20 minutes (our own rule Z1)"
+ ],
+ "tools": ["n8n", "Zapier", "GoHighLevel", "Make", "AI phone agents"],
+ "signs": ["hiring a receptionist, dispatcher or appointment setter", "reviews about unanswered calls"],
+ "neverSay": ["we don't run ads"],
+ "currency": { "US": "USD", "CA": "CAD" },
+ "bigStaff": 200,
+ "jobs": { "minFixed": 500, "minHourly": 40, "maxProposals": 20 },
+ "sending": { "enabled": false, "from": "hello@sampledesk.example", "perDay": 3, "timezone": "America/Toronto", "fromHour": 9, "toHour": 17 },
+ "mailbox": { "signed": false },
+ "demoLine": { "number": "", "confirmed": false },
+ "prices": {
+  "approved": false,
+  "list": {
+   "Call cover": { "setup": 900, "monthly": 250, "includes": "answers when nobody can, takes notes, texts the owner, passes urgent callers on", "leavesOut": "booking, reminders, follow-ups, quotes, invoices" },
+   "Front desk": { "setup": 2400, "monthly": 550, "includes": "all of Call cover, plus booking, reminders, and follow-up on forms and missed calls", "leavesOut": "quotes, invoices, CRM updates" },
+   "Back office": { "setup": 4800, "monthly": 950, "from": true, "includes": "all of Front desk, plus quotes, invoices and CRM updates, each approved by the owner", "leavesOut": "anything not written in the scope" }
+  }
+ },
+ "buyers": {
+  "plumbing": ["plumbing owner", "plumbing office manager", "plumber on call at night", "plumbing owner who gets sales emails daily"],
+  "hvac": ["HVAC owner", "HVAC office manager", "HVAC technician on call", "HVAC owner who gets sales emails daily"],
+  "realtor": ["realtor", "team leader", "realtor's assistant", "realtor who gets sales emails daily"],
+  "clinic": ["clinic manager", "front desk lead", "clinic owner", "clinic manager who gets sales emails daily"],
+  "small business": ["shop owner", "office manager", "the person who answers the phone", "owner who gets sales emails daily"],
+  "big": ["operations VP", "IT director", "finance chief", "gatekeeper"]
+ },
+ "linkedin": { "perDay": 5, "listSize": 25, "nearYou": ["Springfield", "Shelbyville"], "workInAds": ["dispatch", "logistic", "order", "invoice", "billing", "data", "schedul"] },
+ "privateFolders": ["old-shop", "internal"]
+}

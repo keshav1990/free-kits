@@ -1,0 +1,3 @@
+- Read the page text, not the old description. The old one can be wrong too.
+- "Automatic", "24/7", "all" and "always" need the same strength on the page.
+- A true sentence about another page is still a no for this one.

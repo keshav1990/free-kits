@@ -1,0 +1,11 @@
+{
+  "format": "points",
+  "n": 2,
+  "caption": "One shared inbox. Three teams. Someone reads and forwards all day.\n\nLet software sort it first, and let people answer the hard ones.\n\nHow many people read your shared inbox?\n\n#SmallBusiness #Automation #CustomerService",
+  "beats": [
+    { "k": "rain", "a": ["One inbox. / Three teams.", "Late,Damaged,Missing"], "say": "One inbox. Three teams. And one person forwarding emails all day." },
+    { "k": "sort", "a": ["Late,Damaged,Missing", "Delivery,Claims,Tracing"], "say": "Late goes to delivery. Damaged goes to claims. Missing goes to tracing." },
+    { "k": "say", "a": ["M", "I only read the hard ones now."], "say": "The software reads each one first, so your team can start on the answer." },
+    { "k": "cta", "a": ["Who sorts / your inbox?"], "say": "So who sorts your inbox today? Send us a message." }
+  ]
+}

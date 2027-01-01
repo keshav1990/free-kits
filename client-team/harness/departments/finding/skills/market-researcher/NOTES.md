@@ -1,0 +1,5 @@
+- Write problems in the owners' own words: "nobody picked up", not "low answer rate".
+- If the only source sells what it praises, say so in the fact.
+- Leave out anything you could not open.
+- Found nothing for a field? Leave it empty and say so in "unsure".
+- Personal names, phone numbers and home addresses stay out.

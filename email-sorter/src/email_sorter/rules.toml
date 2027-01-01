@@ -1,0 +1,33 @@
+# The groups. Change the words here when emails land in the wrong place.
+#
+# means:  which emails belong here
+# folder: where the email is moved; without one it stays in the inbox
+# reply:  how to answer; without one no draft is written
+
+# Words the privacy filter should never hide, in small letters, such as your own product names.
+always_show = []
+
+[groups.lead]
+name = "New client"
+means = "someone wants our service for their own business: asks what we do, what it costs, for a demo or a call"
+reply = "Answer only from the facts. Ask one useful question about their business, and offer the first step."
+
+[groups.client]
+name = "Client help"
+means = "a client we already work for needs a change, has a problem or asks about their project"
+reply = "Say we have the message and are looking at it. Ask for the one detail we need most. Give no time or cause."
+
+[groups.partner]
+name = "Partner"
+means = "a developer, freelancer or agency offers to do project work with us or for us"
+folder = "Partners"
+reply = "Thank them, say we keep good people in mind for client projects, and ask for one live example and how they charge. Don't say yes or no to working together."
+
+[groups.account]
+name = "Account"
+means = "an account, bill, payment, security or verification notice that we may have to act on"
+
+[groups.ads]
+name = "Ads and news"
+means = "newsletters, product tips, surveys, and anyone who wants to sell us something: leads, contact lists, SEO, websites, domains, guest posts, software, accounting. Also when it is written as a question, a compliment, a follow-up or an offer of buyers"
+folder = "Ads and news"

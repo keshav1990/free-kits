@@ -1,0 +1,3 @@
+- Find the sign first, then the company. Signs: {{signs}}.
+- Leave out recruiters, and count branches of one company once.
+- Never fill the list with weak ones. Give fewer and say so in "unsure".

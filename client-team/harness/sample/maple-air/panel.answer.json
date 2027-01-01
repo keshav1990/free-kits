@@ -1,0 +1,29 @@
+{
+ "tools": [],
+ "facts": [],
+ "gives": {
+  "votes": [
+   {
+    "buyer": "HVAC owner",
+    "yes": true,
+    "why": "The text about no heat is what I need at night"
+   },
+   {
+    "buyer": "HVAC office manager",
+    "yes": true,
+    "why": "I would answer who gets the calls"
+   },
+   {
+    "buyer": "HVAC technician on call",
+    "yes": true,
+    "why": "It would save me calling back blind"
+   },
+   {
+    "buyer": "HVAC owner who gets sales emails daily",
+    "yes": false,
+    "why": "Still a sales email"
+   }
+  ]
+ },
+ "unsure": []
+}

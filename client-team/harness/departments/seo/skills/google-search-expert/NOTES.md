@@ -1,0 +1,4 @@
+- "Discovered, not indexed" means Google knows the address and has not opened it. "Crawled, not indexed" means it looked and passed: that is about the page, so do not ask again.
+- Asking for one page is a daily quota of about ten. The sitemap covers the rest.
+- A new or rebuilt site can take days to weeks.
+- The Indexing API is only for job ads and live video. Do not suggest it for these pages.

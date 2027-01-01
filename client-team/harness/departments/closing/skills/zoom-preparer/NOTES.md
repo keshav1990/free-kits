@@ -1,0 +1,2 @@
+- Trust what they said on the call over the research.
+- Plan 5 minutes on their problem, 10 on the demo, 5 on the next step. Add the hardest question they may ask, with a true answer.

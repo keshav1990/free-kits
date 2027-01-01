@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Self-sorting inbox demo</title>
+    <meta
+      name="claude:search"
+      content="A working demo of a customer service inbox for a made-up delivery company. Press a button and AI reads each email, opens a ticket with the right team and drafts a reply that a person must approve. It also has a form to try your own email and a 50-email test with a score. Similar to a help desk or ticket triage board."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #0c1420);
+        --ink: light-dark(#0b1f3a, #eef2f8);
+        --soft: light-dark(#4f5765, #aeb9c9);
+        --line: light-dark(#d9d5ca, #2b3a50);
+        --panel: light-dark(#f4f2ea, #142033);
+        --card: light-dark(#fff, #1b2a41);
+        --blue: light-dark(#1746d1, #8fb0ff);
+        --on: light-dark(#fff, #0b1f3a);
+        --bad: light-dark(#b3261e, #ff9b92);
+        --good: light-dark(#146c43, #7fd6a8);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 4.4vw, 46px);
+        line-height: 1.05;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 19px;
+        font-weight: 800;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .wrap {
+        max-width: 1320px;
+        margin: auto;
+        padding-inline: clamp(16px, 3vw, 36px);
+      }
+      header {
+        background: #0b1f3a;
+        color: #fff;
+        padding-block: 24px 22px;
+      }
+      header .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 32px;
+        align-items: end;
+        justify-content: space-between;
+      }
+      header p {
+        color: #c9d6ee;
+        margin-top: 8px;
+        max-width: 58ch;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        min-height: 44px;
+        border-radius: 10px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        padding: 8px 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .go {
+        background: var(--blue);
+        color: var(--on);
+        border-color: transparent;
+      }
+      header .go {
+        background: #ffd23f;
+        color: #0b1f3a;
+        font-size: 18px;
+        font-weight: 800;
+        min-height: 52px;
+        padding-inline: 26px;
+      }
+      :focus-visible {
+        outline: 3px solid #ff8a3d;
+        outline-offset: 2px;
+      }
+      nav {
+        border-bottom: 1px solid var(--line);
+      }
+      nav .wrap {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+      }
+      nav button {
+        border: 0;
+        border-radius: 0;
+        background: none;
+        flex: none;
+        border-bottom: 3px solid transparent;
+        color: var(--soft);
+        padding-inline: 12px;
+      }
+      nav button[aria-selected="true"] {
+        color: var(--ink);
+        border-color: var(--blue);
+      }
+      #status {
+        padding-block: 14px;
+        font-weight: 600;
+        min-height: 52px;
+      }
+      #desk {
+        display: grid;
+        grid-template-columns: minmax(0, 270px) minmax(0, 1fr) minmax(0, 410px);
+        gap: 20px;
+        align-items: start;
+        padding-bottom: 36px;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .count {
+        color: var(--soft);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .mail {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        font-weight: 400;
+        margin-bottom: 8px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .mail b {
+        display: block;
+        font-weight: 600;
+      }
+      .mail span {
+        color: var(--soft);
+        font-size: 14px;
+        display: block;
+      }
+      .mail[aria-current="true"] {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 1px var(--blue);
+      }
+      .busy {
+        border-style: dashed;
+        border-color: var(--blue);
+      }
+      .team {
+        background: var(--panel);
+        border-radius: 14px;
+        padding: 12px 14px 6px;
+        margin-bottom: 12px;
+      }
+      .team .chip {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        border: 2px solid var(--ink);
+        margin-right: 8px;
+        vertical-align: -1px;
+        background: var(--c);
+      }
+      .team .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 0 8px;
+        margin-top: 8px;
+      }
+      .team p {
+        color: var(--soft);
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      #ticket {
+        background: var(--panel);
+        border-radius: 14px;
+        padding: 18px;
+        position: sticky;
+        top: 12px;
+        scroll-margin-top: 12px;
+      }
+      #ticket > * + * {
+        margin-top: 14px;
+      }
+      .box {
+        background: var(--card);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .box p {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .small {
+        color: var(--soft);
+        font-size: 14px;
+      }
+      dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 4px 10px;
+      }
+      dt {
+        color: var(--soft);
+      }
+      dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+      }
+      textarea,
+      input,
+      select {
+        width: 100%;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 16px;
+      }
+      textarea {
+        min-height: 190px;
+        resize: vertical;
+      }
+      select {
+        min-height: 44px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: end;
+      }
+      .row > div {
+        flex: 1 1 150px;
+      }
+      .bad {
+        color: var(--bad);
+        font-weight: 600;
+      }
+      .good {
+        color: var(--good);
+        font-weight: 600;
+      }
+      ul,
+      ol {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .log {
+        list-style: none;
+        padding: 0;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      details {
+        border: 1.5px dashed var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        min-height: 28px;
+      }
+      details input,
+      details textarea {
+        margin-bottom: 10px;
+      }
+      details textarea {
+        min-height: 110px;
+      }
+      .page {
+        padding-block: 28px 48px;
+        max-width: 860px;
+      }
+      .page > * + * {
+        margin-top: 18px;
+      }
+      .score {
+        font-size: clamp(54px, 9vw, 96px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .bar {
+        height: 16px;
+        border-radius: 8px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--blue);
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 12px 9px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-block: 18px 28px;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 1080px) {
+        #desk {
+          grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+        }
+        #ticket {
+          grid-column: 1/-1;
+          position: static;
+        }
+      }
+      @media (max-width: 620px) {
+        #desk {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        header .go {
+          width: 100%;
+        }
+        table {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div>
+          <h1>The inbox that sorts itself</h1>
+          <p>
+            AI reads each email, opens a ticket with the right team and drafts the reply. A person checks it
+            and presses send.
+          </p>
+        </div>
+        <button class="go" id="sort">Sort the inbox</button>
+      </div>
+    </header>
+    <nav>
+      <div class="wrap" role="tablist">
+        <button role="tab" id="t-desk" aria-selected="true">Live inbox</button
+        ><button role="tab" id="t-test" aria-selected="false">50-email test</button
+        ><button role="tab" id="t-rules" aria-selected="false">The rules</button>
+      </div>
+    </nav>
+    <main>
+      <section id="p-desk">
+        <div class="wrap">
+          <p id="status" role="status"></p>
+          <div id="desk">
+            <div>
+              <div class="head">
+                <h2>Inbox</h2>
+                <span class="count" id="n"></span>
+              </div>
+              <div id="inbox"></div>
+              <details id="own">
+                <summary>Write your own email</summary>
+                <form id="form">
+                  <label for="o-from">Your name</label
+                  ><input id="o-from" maxlength="60" value="Guest" /><label for="o-sub">Subject</label
+                  ><input id="o-sub" maxlength="120" placeholder="Where is PC-1041?" /><label for="o-body"
+                    >Email</label
+                  ><textarea
+                    id="o-body"
+                    maxlength="2000"
+                    required
+                    placeholder="Try to confuse it. Orders run from PC-1041 to PC-1052."
+                  ></textarea
+                  ><button class="go">Add and sort it</button>
+                </form>
+              </details>
+            </div>
+            <div id="teams"></div>
+            <div id="ticket"></div>
+          </div>
+        </div>
+      </section>
+      <section id="p-test" hidden>
+        <div class="wrap">
+          <div class="page">
+            <h2>How often does it pick the right team?</h2>
+            <p>
+              This runs all 50 made-up emails through the same AI and the same rules as the live inbox. The
+              right answers were written down before the test. Ten of the emails are hard on purpose.
+            </p>
+            <div class="score" id="score">Not run yet</div>
+            <p id="sub"></p>
+            <div class="bar"><i id="bar"></i></div>
+            <p id="t-status" role="status"></p>
+            <button class="go" id="run">Run the 50-email test</button>
+            <p class="small">It asks the AI 50 times and uses your own Claude plan. Allow a few minutes.</p>
+            <div id="out"></div>
+          </div>
+        </div>
+      </section>
+      <section id="p-rules" hidden>
+        <div class="wrap">
+          <div class="page">
+            <h2>AI reads and writes. Plain rules decide.</h2>
+            <p>
+              The AI says what an email is about and drafts the words. Fixed rules in code choose the team,
+              look up the order and check the reply.
+            </p>
+            <h3>An email goes straight to a person, with no draft, when</h3>
+            <ul>
+              <li>the AI isn’t sure, or gives no clear answer</li>
+              <li>it holds more than one problem</li>
+              <li>the customer is upset</li>
+              <li>it mentions a lawyer, court or legal action</li>
+              <li>it tries to give the AI orders</li>
+            </ul>
+            <h3>A reply can’t be sent while it</h3>
+            <ul>
+              <li>mentions an amount of money</li>
+              <li>offers a refund, credit or replacement</li>
+              <li>makes a promise or guarantee</li>
+              <li>gives a delivery day that isn’t in the order record</li>
+            </ul>
+            <h3>Always</h3>
+            <ul>
+              <li>Nothing leaves without a person pressing send.</li>
+              <li>Every step is written in the ticket’s log.</li>
+            </ul>
+            <h3>The order records it can look up</h3>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Going to</th>
+                    <th>Status</th>
+                    <th>Expected</th>
+                  </tr>
+                </thead>
+                <tbody id="orders"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        Pinecrate Logistics, its customers and its orders are made up. No real email is ever sent.
+      </div>
+    </footer>
+    <script src="settings.js"></script>
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
