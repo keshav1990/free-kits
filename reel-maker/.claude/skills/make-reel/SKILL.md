@@ -7,6 +7,8 @@ description: Use when the user wants a reel, short, TikTok, social video, video 
 
 **Work folder.** Use the folder that holds `make.mjs`: the current one, or `reel-maker` below it. If there is none, copy the whole kit there first, hidden files too: it is `kit` inside this skill's folder or, without one, three folders above this skill's folder. Work in the copy, never in the installed files.
 
+**Example.** Asked for an example or a test run? Use the made-up answers in the kit's `EXAMPLE.md`, and say they are made up.
+
 1. **Setup.** If `node_modules` is missing, run `npm install`. If `brand.json` says Sample Desk, ask for the name, line, website and button text, once.
 2. **Idea.** Start from one problem the buyer has this week, in the buyer's words. Offer three ideas in one line each and recommend one. If the user already gave the topic, skip this.
 3. **Format.** `story` when one choice changes what happens over time. `points` for everything else.

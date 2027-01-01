@@ -7,6 +7,8 @@ description: Use when the user wants an AI receptionist, a phone agent script, m
 
 **Work folder.** Use the folder that holds `build.mjs`: the current one, or `phone-receptionist` below it. If there is none, copy the whole kit there first, hidden files too: it is `kit` inside this skill's folder or, without one, three folders above this skill's folder. Work in the copy, never in the installed files.
 
+**Example.** Asked for an example or a test run? Use the made-up answers in the kit's `EXAMPLE.md`, and say they are made up.
+
 1. If `business.json` says Sample Air, ask for the facts in it, all in one message. Leave unknown ones empty; never fill them with a guess. `recorded` depends on their phone service: ask.
 2. Trade not in `trades`? Copy the closest file and change it with the user. `danger` holds what needs emergency services, `urgent` what needs a person today.
 3. `node build.mjs`, and read `receptionist.txt` once as if you were the caller.

@@ -2,6 +2,8 @@
 
 AI reads each customer email. Plain rules choose the team, and a person approves every reply. It ships with a made-up delivery company, 50 made-up emails and the right answer for each, so you can measure it.
 
+**[See an example](EXAMPLE.md)**: what it asks, sample answers, and what you get.
+
 **See it.** Open `index.html` in a browser. It shows saved examples, because a file on your computer has no AI behind it.
 
 **Use it.** Install [Node 18 or newer](https://nodejs.org), open this folder in Claude Code and say **test the sorting inbox** or **sort my emails**.

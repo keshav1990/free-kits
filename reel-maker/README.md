@@ -2,6 +2,8 @@
 
 Turns a short script into a finished vertical video (1080 x 1920) on your own computer. No filming, no credits, no account. The drawings, music and sound effects are made by the code.
 
+**[See an example](EXAMPLE.md)**: what it asks, sample answers, and what you get.
+
 1. Install [Node 20 or newer](https://nodejs.org) and Google Chrome.
 2. In this folder, run `npm install` once.
 3. Put your name, line, website and button text in `brand.json`.

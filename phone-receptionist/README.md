@@ -2,6 +2,8 @@
 
 Writes the instructions for an AI receptionist: what it asks, what it may say, when it stops and sends the caller to emergency services. For heating and cooling, plumbing, clinics and realtors.
 
+**[See an example](EXAMPLE.md)**: what it asks, sample answers, and what you get.
+
 1. Install [Node 18 or newer](https://nodejs.org).
 2. Fill in `business.json`. It ships with a made-up company.
 3. Run `node build.mjs`. It writes `receptionist.txt`.

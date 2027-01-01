@@ -2,6 +2,8 @@
 
 Sorts your new emails by itself, every 5 minutes, on your own computer. It moves ads and partner offers to their own folders, writes reply drafts, and leaves the rest in the inbox. It never sends and never deletes an email. Names and other personal details are hidden before Claude sees anything.
 
+**[See an example](EXAMPLE.md)**: what it asks, sample answers, and what you get.
+
 Works with Gmail, Outlook, Hostinger, Yahoo, iCloud and most other mailboxes. Runs on a Mac or Linux.
 
 ## Install

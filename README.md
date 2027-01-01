@@ -18,6 +18,8 @@ New here? Start with the social starter. It needs no code.
 | [What works](what-works) | Finds the posts that beat an account's usual views | Node 18 or newer | [zip](downloads/what-works.zip) |
 | [Client team](client-team) | 22 AI helpers that find companies, write emails and prepare calls | Claude Code, Node 18 or newer | [zip](downloads/client-team.zip) |
 
+Want to see one first? Each kit has an example page with the questions it asks, sample answers and the result: [social starter](social-starter/EXAMPLE.md), [reel maker](reel-maker/EXAMPLE.md), [phone receptionist](phone-receptionist/EXAMPLE.md), [sorting inbox](sorting-inbox/EXAMPLE.md), [email sorter](email-sorter/EXAMPLE.md), [what works](what-works/EXAMPLE.md) and [client team](client-team/EXAMPLE.md).
+
 ## Install in Claude Code
 
 Type these in Claude Code. The first line is needed once.

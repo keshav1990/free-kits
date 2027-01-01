@@ -2,6 +2,8 @@
 
 Helps a small business find clients, write to them, win the work and deliver it. Claude does the work, rules check it, you decide.
 
+**[See an example](EXAMPLE.md)**: what it asks, sample answers, and what you get.
+
 1. Install [Node 18 or newer](https://nodejs.org) and Claude Code.
 2. Open this folder in Claude Code and say **help me start**. It asks about your company once and keeps the answers in `data/answers.md`.
 

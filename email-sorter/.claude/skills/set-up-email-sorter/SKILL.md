@@ -5,7 +5,7 @@ description: Use when the user wants their own real mailbox (Gmail, Outlook, Hos
 
 # Set up the email sorter
 
-The kit is three folders above this skill's folder. Its `README.md` has the steps for each mailbox.
+The kit is three folders above this skill's folder. Its `README.md` has the steps for each mailbox, and `EXAMPLE.md` shows what setup asks and what comes out.
 
 1. Mac or Linux only. Ask which mailbox they use, and show the README steps for that one.
 2. Setup asks for a login, so the user runs it in their own Terminal: `bash "<the kit's full path>/install.sh"`. Never ask for a password or token in the chat, and never open `~/email-sorter/.env`.

@@ -15,6 +15,8 @@ Every visit ends with these three, in this order:
 2. **One next step** that takes under 10 minutes, with a day.
 3. **The save card.**
 
+Asked for an example? Show `EXAMPLE.md`, and say the person in it is made up.
+
 ## Which visit is this?
 
 | What you see | Do |

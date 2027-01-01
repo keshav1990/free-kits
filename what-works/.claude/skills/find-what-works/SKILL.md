@@ -7,6 +7,8 @@ description: Use when the user wants content ideas, creator or competitor resear
 
 **Work folder.** Use the folder that holds `score.mjs`: the current one, or `what-works` below it. If there is none, copy the whole kit there first, hidden files too: it is `kit` inside this skill's folder or, without one, three folders above this skill's folder. Work in the copy, never in the installed files.
 
+**Example.** Asked for an example or a test run? Use the made-up answers in the kit's `EXAMPLE.md`, and say they are made up.
+
 1. **Buyer.** Ask who the user sells to, if you don't know. One line.
 2. **Creators.** Choose 5 to 20 who sell to that buyer. Record the platform and link of each.
 3. **Posts.** Collect 25 or more posts for each: date, title, views, link. Use the platform's official data tool if one is connected, a page the user opens, or an export the user gives you. Replace `posts.csv`; the one in the folder is made up. Never estimate a view count. If you can't open a platform, say so.

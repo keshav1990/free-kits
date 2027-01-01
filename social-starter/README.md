@@ -2,6 +2,8 @@
 
 A free skill for Claude that helps you start posting, and helps you not give up halfway. One post a week for 12 weeks. Each time, you leave with a finished post, one small next step and a card that remembers where you were.
 
+**[See an example](EXAMPLE.md)**: what it asks, sample answers, and what you get.
+
 **Install in Claude, also on the free plan**
 
 1. In Settings, Capabilities, turn on code execution and file creation.

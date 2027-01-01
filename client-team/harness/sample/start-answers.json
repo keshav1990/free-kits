@@ -1,0 +1,22 @@
+{
+  "company": "Bright Line",
+  "service": "we set up an AI phone assistant that answers when nobody can, takes notes and texts the owner",
+  "address": "12 Example Street, Toronto, Ontario",
+  "email": "hello@brightline.example",
+  "website": "brightline.example",
+  "sender": "Alex",
+  "approver": "Alex",
+  "countries": "CA, US",
+  "customers": "hvac, plumbing, clinic",
+  "signs": "hiring a receptionist; reviews about unanswered calls; an office that closes before the calls stop",
+  "facts": "We set up AI phone assistants that answer when nobody can (brightline.example)",
+  "prices": "skip",
+  "pricesFinal": "skip",
+  "neverSay": "guaranteed; cheapest",
+  "neverContact": "current clients",
+  "booking": "skip",
+  "timezone": "America/Toronto",
+  "problem": "Calls come in after hours and nobody follows up the next day",
+  "goal": "4 booked Zoom calls",
+  "tools": "Gmail, GoHighLevel"
+}
