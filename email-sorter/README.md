@@ -8,12 +8,10 @@ Works with Gmail, Outlook, Hostinger, Yahoo, iCloud and most other mailboxes. Ru
 
 You need a Claude plan that includes [Claude Code](https://code.claude.com/docs/en/setup), signed in on this computer.
 
-    uv tool install "git+https://github.com/keshav1990/free-kits#subdirectory=email-sorter"
-    email-sorter setup
+1. Download the zip and unzip it.
+2. Open Terminal, type `bash` and a space, drag in the file `install.sh` from the folder, and press Enter.
 
-Got this as a zip? Unzip it, type `bash` and a space in Terminal, drag in the file `install.sh`, and press Enter. That does both steps and needs no `uv`.
-
-No `uv` yet? [Install it first](https://docs.astral.sh/uv/getting-started/installation/). Python 3.11 or newer is needed; uv gets it for you.
+It needs about 330 MB and fetches the right Python by itself.
 
 Setup asks which mailbox you use, shows how to get the login, and asks five questions about your company. Then it opens a page that shows what it would do. Nothing in your mailbox changes until you switch it on.
 
